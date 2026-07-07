@@ -1,0 +1,7 @@
+# All dependencies are optional — the program runs without them, but with them
+# all features are available:
+#   watchdog        — instant status updates (otherwise polling ~1 sec)
+#   pystray, Pillow — system tray icon with a Settings / Close menu
+watchdog>=3.0
+pystray>=0.19
+Pillow>=10.0

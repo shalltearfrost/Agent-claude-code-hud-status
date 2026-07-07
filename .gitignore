@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# PyInstaller
+build/
+dist/
+*.spec
+*.exe
+
+# Local / machine-specific shortcuts (created by create_shortcut.ps1)
+*.lnk
+
+# Local user settings (stored in %APPDATA%, but just in case)
+settings.json

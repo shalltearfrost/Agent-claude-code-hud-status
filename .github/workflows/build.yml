@@ -1,0 +1,46 @@
+name: Build Windows EXE
+
+on:
+  push:
+    tags: ["v*"]           # tag like v1.0.0 -> build + Release with the attached exe
+  workflow_dispatch:        # manual run from the Actions tab
+
+permissions:
+  contents: write           # needed to create a Release and upload files
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip pyinstaller
+          python -m pip install -r requirements.txt
+
+      - name: Build exe
+        run: >
+          pyinstaller --noconfirm --clean --onefile --noconsole
+          --name "AI-Overlay"
+          --icon ai_overlay.ico
+          --hidden-import pystray._win32
+          --hidden-import watchdog.observers.read_directory_changes
+          ai_overlay.py
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AI-Overlay-windows
+          path: dist/AI-Overlay.exe
+
+      - name: Attach exe to Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/AI-Overlay.exe
+          generate_release_notes: true
